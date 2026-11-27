@@ -14,7 +14,7 @@ Anyone interested in contributing to the project is encouraged to do so.
 - **Good at thinking of new ideas or new features, or have something specific in mind that you'd like to see implemented?** Sharing ideas is always welcomed, and if we like your ideas, we might implement them.
 - **Good at unit testing?** Consider helping us implement better tests.
 - **Good at benchmarking?** If you'd be willing to test the codebase on your system, or willing to benchmark it, let us know what works, what doesn't work, and consider sharing your benchmarks and other findings, to help us find ways to improve the codebase and the project overall.
-- **Good at pentesting? Good at finding bugs?** If you find any problems, any bugs, anything dangerous in the codebase, etc, let us know so that we can work on it.
+- **Good at pentesting? Good at finding bugs?** If you find any problems, any bugs, anything dangerous in the codebase, etc, let us know so that we can work on it. *See: [`SECURITY.md`](https://github.com/phpMussel/.github/blob/master/SECURITY.md).*
 - **Good at writing documentation?** If you'd be willing to review our documentation, to add anything that could be missing, to improve on it at all, this would be welcome.
 - **Good at writing guides and tutorials?** Some users prefer guides and tutorials over documentation, and want practical directions on how to achieve their goals.
 - **Good at translations? Know more than one language?** Please consider translating the project's documentation and L10N data into your own native language, or any other languages that you know, if this hasn't already been done. Otherwise, please consider reviewing existing translations, documentation, and L10N data, to help find and fix any spelling, grammar, or other typographical errors that may be there.
@@ -41,12 +41,14 @@ All functions, methods, and closures within PHP files MUST be properly and accur
 
 From v4 onward, all CIDRAM configuration directives MUST be named in accordance with *[snake case](https://en.wikipedia.org/wiki/Snake_case)* (i.e., lowercase, and words separated by an underscore), and MUST NOT be named using any characters other than standard English letters (A through Z) and underscores (previous major versions are exempt from this, because they were tagged/released prior to the creation of this document).
 
+Pull requests are checked by the test suite (`composer test`) and by PHP-CS-Fixer, so if you can, please run both before submitting to catch potential problems. If you can't, the CI-enforced checks should catch most problems, but approval and merger may be delayed while we work through them.
+
 ### CIDRAM version release guidelines.
 
 CIDRAM adopts and adheres to *[SemVer](https://semver.org/) (Semantic Versioning)*. If you're unfamiliar with this, I would recommend reading the linked documentation carefully.
 
 Extending upon the rules provided by SemVer, the following are to be interpreted as backwards-incompatible changes:
-- Anything that increases the minimum PHP version requirement.
+- Anything that increases the minimum PHP version requirement (for &lt;=v1, that's PHP5.4; for &gt;v1 and &lt;=v4, that's PHP7.2; when this line becomes stale or wherever this document may be lacking, the `composer.json` file attached to each major version's branch specifies its minimum PHP version requirement). Contributors should take care to avoid newer syntax (CI workflows lint the codebase with the oldest and newest supported versions).
 - The permanent removal of any features or configuration directives.
 - Any backwards-incompatible changes to the syntax used by signatures, signature files, or the front-end updates page components metadata.
 - Adding any new, external, third-party dependencies to the project at all (e.g., through Composer).
@@ -65,7 +67,7 @@ All the L10N data for CIDRAM, and all of the translations for that L10N data, ca
 
 When adding support for new languages, it's recommended to target only the newest/latest major version, in order to reduce your own workload, to reduce the risk of errors and mistakes occurring, and to reduce potential frustration caused by development drift between major versions. Of course, this is only a recommendation and not a hard requirement: If you're confident you have the available time and energy to target multiple major versions, you're welcome to do so.
 
-Regardless of whether for the documentation or for the L10N data, the specific language of any particular translation can be identified by its two-letter *[ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)* language code. When a particular regional dialect or country variant needs to be identified, a two-letter *[ISO 3166-2](https://en.wikipedia.org/wiki/ISO_3166-2)* code can be appended (but this should be avoided when the distinction is unimportant). This aligns with [BCP-47](https://developer.mozilla.org/en-US/docs/Glossary/BCP_47_language_tag).
+Regardless of whether for the documentation or for the L10N data, the specific language of any particular translation can be identified by its two-letter *[ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)* language code. When a particular regional dialect or country variant needs to be identified, a two-letter *[ISO 3166-1 alpha-2](https://en.wikipedia.org/wiki/ISO_3166-1_alpha-2)* code can be appended (but this should be avoided when the distinction is unimportant). This aligns with [BCP-47](https://developer.mozilla.org/en-US/docs/Glossary/BCP_47_language_tag).
 
 The most efficient way to create new translations is to locate the English version of what you're translating, duplicate the files, change the language identifier of the duplicates, open them, translate as necessary, and when finished, send a pull request with the newly created translations.
 
