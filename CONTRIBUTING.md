@@ -103,7 +103,7 @@ Co-Authored-By: ToolName <address>"
 ```
 
 #### Licensing and intellectual property.
-You're responsible for having the right to submit your contribution under the project's license. That includes making sure the terms of any AI tool you used allow it, and that its output doesn't reproduce copyrighted or incompatibly licensed code from elsewhere.
+You're responsible for having the right to submit your contribution under the project's licence. That includes making sure the terms of any AI tool you used allow it, and that its output doesn't reproduce copyrighted or incompatibly licensed code from elsewhere.
 
 ### Licensing for contributions in a broader context.
 
@@ -112,4 +112,4 @@ Unless you state otherwise at the time a contribution is made, you're assumed to
 ---
 
 
-Last Updated: 27 November 2026 (2026.11.27).
+Last Updated: 29 November 2026 (2026.11.29).
